@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How much influence does your data have?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #1f2328;
+      margin: 0;
+      padding: 48px 24px 80px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 28px 0;
+      color: #111;
+    }
+
+    /* Artwork styling */
+    .artwork-wrapper {
+      width: 100%;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .artwork-wrapper img {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Scenario text */
+    .scenario {
+      font-size: 1.02rem;
+      color: #2c3136;
+      margin-bottom: 44px;
+    }
+
+    .scenario p {
+      margin: 0 0 18px 0;
+    }
+
+    /* Two-column Perspectives */
+    .perspectives {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 52px;
+      padding: 0 12px;
+    }
+
+    @media (max-width: 680px) {
+      .perspectives {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 0;
+      }
+    }
+
+    .perspective-col {
+      transition: opacity 0.25s ease;
+    }
+
+    .perspective-col h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 12px 0;
+      color: #111;
+    }
+
+    .perspective-col p {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+    }
+
+    /* Custom Slider Section */
+    .slider-section {
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .question-prompt {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 22px 0;
+      color: #111;
+    }
+
+    .end-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .label-left { color: #7c5cc4; }
+    .label-right { color: #d9731e; }
+
+    /* Track + Dots + Centre Tick Container */
+    .custom-slider-container {
+      position: relative;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      margin: 0 10px;
+    }
+
+    /* Gradient Track: Light Purple -> Soft Neutral Midpoint -> Warm Orange */
+    .slider-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #9b7ede 0%, #d1d5db 50%, #f28c38 100%);
+      z-index: 1;
+    }
+
+    /* Left Endpoint Dot (Light Purple) */
+    .dot-left {
+      position: absolute;
+      left: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #9b7ede;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Right Endpoint Dot (Warm Orange) */
+    .dot-right {
+      position: absolute;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #f28c38;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Centre "Neither" Vertical Tick Box */
+    .center-tick {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 26px;
+      background-color: #ffffff;
+      border: 2px solid #222;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Range Input Overlaid on Top */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 54px;
+      background: transparent;
+      position: relative;
+      z-index: 3;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus {
+      outline: none;
+    }
+
+    /* Default Neutral Thumb (WebKit) */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 48px;
+      background-color: #4b5563;
+      border-radius: 2px;
+      cursor: grab;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    /* Light Purple Thumb when leaning left (WebKit) */
+    input[type="range"].is-left::-webkit-slider-thumb {
+      background-color: #9b7ede;
+    }
+
+    /* Warm Orange Thumb when leaning right (WebKit) */
+    input[type="range"].is-right::-webkit-slider-thumb {
+      background-color: #f28c38;
+    }
+
+    input[type="range"]:active::-webkit-slider-thumb {
+      cursor: grabbing;
+      transform: scaleY(1.06);
+    }
+
+    /* Default Neutral Thumb (Firefox) */
+    input[type="range"]::-moz-range-thumb {
+      width: 12px;
+      height: 48px;
+      background-color: #4b5563;
+      border: none;
+      border-radius: 2px;
+      cursor: grab;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    /* Light Purple Thumb when leaning left (Firefox) */
+    input[type="range"].is-left::-moz-range-thumb {
+      background-color: #9b7ede;
+    }
+
+    /* Warm Orange Thumb when leaning right (Firefox) */
+    input[type="range"].is-right::-moz-range-thumb {
+      background-color: #f28c38;
+    }
+
+    .neither-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111;
+      margin-top: 4px;
+    }
+
+    .helper-hint {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #4b5563;
+      margin-top: 12px;
+      min-height: 22px;
+      transition: color 0.15s ease;
+    }
+
+    /* Submit Button */
+    .submit-row {
+      margin-top: 28px;
+    }
+
+    button {
+      padding: 11px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background-color: #1f2328;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #383f47;
+    }
+
+    button:disabled {
+      background-color: #d0d7de;
+      color: #6e7781;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>How much influence does your data have?</h1>
+
+    <div class="artwork-wrapper">
+      <img src="vignette1.png" alt="Three-panel illustration showing mobile game scanning, AI training, and defence partnership" />
+    </div>
+
+    <div class="scenario">
+      <p>A gaming company encouraged players to upload images and videos of their real-world surroundings as part of a mobile game. It used the data to train an AI model that could help navigate around environments, which can be particularly useful in areas where there isn't any GPS.</p>
+      <p>A few years later, the gaming company announces a partnership with a defence technology where they will share the AI model developed using the gamers' scans. The original data collected from players would not be shared, but the model itself had been trained using that data and was now being put to a very different use.</p>
+    </div>
+
+    <div class="perspectives">
+      <div class="perspective-col" id="col-left">
+        <h2>Perspective 1: AI Engineer – Data creates value through development</h2>
+        <p>"I understand why people feel they should have a stake in the data they contribute. But collecting images is only one part of developing an AI model. The real value comes from the engineering work: cleaning and processing the data, designing the model, training it and making it useful. The company invested the resources and expertise to turn those images into something valuable. I don't think every person who contributed data should automatically own a share of the resulting technology."</p>
+      </div>
+
+      <div class="perspective-col" id="col-right">
+        <h2>Perspective 2: Gamer – Our contributions created the value</h2>
+        <p>"I didn't just give the company something for free. I contributed data that helped make this technology possible. The company encouraged me to scan real-world places by offering in-game rewards, and I thought I was helping improve a game. Now they're using what we collectively contributed to develop technology for military applications. Why should the company get to keep all the value when it couldn't have developed this model without our data? We should have a say in how it's used, and a share in the value it creates."</p>
+      </div>
+    </div>
+
+    <div class="slider-section">
+      <p class="question-prompt">Who do you agree with more?</p>
+
+      <div class="end-labels">
+        <span class="label-left">AI Engineer</span>
+        <span class="label-right">Gamer</span>
+      </div>
+
+      <div class="custom-slider-container">
+        <div class="slider-track"></div>
+        <div class="dot-left"></div>
+        <div class="center-tick"></div>
+        <div class="dot-right"></div>
+        <input type="range" id="alignmentSlider" min="-100" max="100" value="0" />
+      </div>
+
+      <div class="neither-label">Neither</div>
+      <div class="helper-hint" id="helperHint">Drag the bar toward the perspective you agree with more</div>
+
+      <div class="submit-row">
+        <button id="submitBtn" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+
+ <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIKnIDKrYr9fmzrcYj5PCfHOJNcvDPW6-vYK1iPNrZAj_wSzIdh61alXz4YgSyzWYZSA/exec";
+
+    const slider = document.getElementById("alignmentSlider");
+    const helperHint = document.getElementById("helperHint");
+    const submitBtn = document.getElementById("submitBtn");
+    const colLeft = document.getElementById("col-left");
+    const colRight = document.getElementById("col-right");
+
+    const THRESHOLD = 10;
+    const EXTREME_THRESHOLD = 95;
+
+    slider.addEventListener("input", () => {
+      submitBtn.disabled = false;
+      const val = parseInt(slider.value, 10);
+
+      if (val < -THRESHOLD) {
+        slider.classList.add("is-left");
+        slider.classList.remove("is-right");
+        helperHint.style.color = "#7c5cc4";
+        colLeft.style.opacity = "1";
+        colRight.style.opacity = "0.65";
+
+        helperHint.textContent = val <= -EXTREME_THRESHOLD
+          ? "I completely agree with the AI Engineer"
+          : "Leaning toward the AI Engineer";
+      } else if (val > THRESHOLD) {
+        slider.classList.add("is-right");
+        slider.classList.remove("is-left");
+        helperHint.style.color = "#d9731e";
+        colLeft.style.opacity = "0.65";
+        colRight.style.opacity = "1";
+
+        helperHint.textContent = val >= EXTREME_THRESHOLD
+          ? "I completely agree with the Gamer"
+          : "Leaning toward the Gamer";
+      } else {
+        slider.classList.remove("is-left", "is-right");
+        helperHint.style.color = "#4b5563";
+        colLeft.style.opacity = "1";
+        colRight.style.opacity = "1";
+        helperHint.textContent = "Aligned with neither perspective";
+      }
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
+
+      const payload = {
+        vignette: "game_scans_defence",
+        alignmentScore: parseInt(slider.value, 10),
+        reasoning: ""
+      };
+
+      try {
+        // Using text/plain avoids browser CORS preflight issues with Google Apps Script
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        submitBtn.textContent = "Saved! Thank you";
+        helperHint.textContent = "Your response has been recorded.";
+      } catch (error) {
+        console.error("Submission error:", error);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Try Again";
+        helperHint.textContent = "Could not save response. Please check your connection.";
+      }
+    });
+  </script>
+
+</body>
+</html>
+
