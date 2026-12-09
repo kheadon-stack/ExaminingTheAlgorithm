@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How much influence does your data have?</title>
+  <title>AI Ethics Vignette Study</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #ffffff;
       color: #1f2328;
       margin: 0;
-      padding: 48px 24px 80px;
+      padding: 40px 24px 80px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -22,6 +20,16 @@
     .container {
       max-width: 820px;
       margin: 0 auto;
+    }
+
+    .progress-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #6e7781;
+      margin-bottom: 12px;
     }
 
     h1 {
@@ -32,7 +40,6 @@
       color: #111;
     }
 
-    /* Artwork styling */
     .artwork-wrapper {
       width: 100%;
       margin-bottom: 28px;
@@ -47,18 +54,14 @@
       margin: 0 auto;
     }
 
-    /* Scenario text */
     .scenario {
       font-size: 1.02rem;
       color: #2c3136;
       margin-bottom: 44px;
     }
 
-    .scenario p {
-      margin: 0 0 18px 0;
-    }
+    .scenario p { margin: 0 0 18px 0; }
 
-    /* Two-column Perspectives */
     .perspectives {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -75,9 +78,7 @@
       }
     }
 
-    .perspective-col {
-      transition: opacity 0.25s ease;
-    }
+    .perspective-col { transition: opacity 0.25s ease; }
 
     .perspective-col h2 {
       font-size: 0.98rem;
@@ -94,7 +95,6 @@
       margin: 0;
     }
 
-    /* Custom Slider Section */
     .slider-section {
       max-width: 740px;
       margin: 0 auto;
@@ -120,7 +120,6 @@
     .label-left { color: #7c5cc4; }
     .label-right { color: #d9731e; }
 
-    /* Track + Dots + Centre Tick Container */
     .custom-slider-container {
       position: relative;
       height: 54px;
@@ -129,7 +128,6 @@
       margin: 0 10px;
     }
 
-    /* Gradient Track: Light Purple -> Soft Neutral Midpoint -> Warm Orange */
     .slider-track {
       position: absolute;
       left: 0;
@@ -140,7 +138,6 @@
       z-index: 1;
     }
 
-    /* Left Endpoint Dot (Light Purple) */
     .dot-left {
       position: absolute;
       left: -8px;
@@ -152,7 +149,6 @@
       pointer-events: none;
     }
 
-    /* Right Endpoint Dot (Warm Orange) */
     .dot-right {
       position: absolute;
       right: -8px;
@@ -164,7 +160,6 @@
       pointer-events: none;
     }
 
-    /* Centre "Neither" Vertical Tick Box */
     .center-tick {
       position: absolute;
       left: 50%;
@@ -177,7 +172,6 @@
       pointer-events: none;
     }
 
-    /* Range Input Overlaid on Top */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -190,11 +184,8 @@
       cursor: pointer;
     }
 
-    input[type="range"]:focus {
-      outline: none;
-    }
+    input[type="range"]:focus { outline: none; }
 
-    /* Default Neutral Thumb (WebKit) */
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -207,22 +198,14 @@
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    /* Light Purple Thumb when leaning left (WebKit) */
-    input[type="range"].is-left::-webkit-slider-thumb {
-      background-color: #9b7ede;
-    }
-
-    /* Warm Orange Thumb when leaning right (WebKit) */
-    input[type="range"].is-right::-webkit-slider-thumb {
-      background-color: #f28c38;
-    }
+    input[type="range"].is-left::-webkit-slider-thumb { background-color: #9b7ede; }
+    input[type="range"].is-right::-webkit-slider-thumb { background-color: #f28c38; }
 
     input[type="range"]:active::-webkit-slider-thumb {
       cursor: grabbing;
       transform: scaleY(1.06);
     }
 
-    /* Default Neutral Thumb (Firefox) */
     input[type="range"]::-moz-range-thumb {
       width: 12px;
       height: 48px;
@@ -234,15 +217,8 @@
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    /* Light Purple Thumb when leaning left (Firefox) */
-    input[type="range"].is-left::-moz-range-thumb {
-      background-color: #9b7ede;
-    }
-
-    /* Warm Orange Thumb when leaning right (Firefox) */
-    input[type="range"].is-right::-moz-range-thumb {
-      background-color: #f28c38;
-    }
+    input[type="range"].is-left::-moz-range-thumb { background-color: #9b7ede; }
+    input[type="range"].is-right::-moz-range-thumb { background-color: #f28c38; }
 
     .neither-label {
       font-size: 0.95rem;
@@ -260,10 +236,36 @@
       transition: color 0.15s ease;
     }
 
-    /* Submit Button */
-    .submit-row {
-      margin-top: 28px;
+    .reasoning-box {
+      margin-top: 24px;
+      text-align: left;
     }
+
+    .reasoning-box label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .reasoning-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .reasoning-box textarea:focus {
+      outline: none;
+      border-color: #7c5cc4;
+    }
+
+    .submit-row { margin-top: 28px; }
 
     button {
       padding: 11px 28px;
@@ -277,40 +279,55 @@
       transition: background-color 0.2s ease, opacity 0.2s ease;
     }
 
-    button:hover:not(:disabled) {
-      background-color: #383f47;
-    }
+    button:hover:not(:disabled) { background-color: #383f47; }
 
     button:disabled {
       background-color: #d0d7de;
       color: #6e7781;
       cursor: not-allowed;
     }
+
+    .status-screen {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .status-screen h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <h1>How much influence does your data have?</h1>
+  <!-- Loading Screen -->
+  <div class="container status-screen" id="loadingScreen">
+    <p>Loading scenarios...</p>
+  </div>
+
+  <!-- Main Study Interface -->
+  <div class="container" id="studyContainer" style="display: none;">
+    <div class="progress-bar-header">
+      <span id="progressText"></span>
+    </div>
+
+    <h1 id="vignetteTitle"></h1>
 
     <div class="artwork-wrapper">
-      <img src="vignette1.png" alt="Three-panel illustration showing mobile game scanning, AI training, and defence partnership" />
+      <img id="vignetteImage" src="" alt="Scenario illustration" />
     </div>
 
-    <div class="scenario">
-      <p>A gaming company encouraged players to upload images and videos of their real-world surroundings as part of a mobile game. It used the data to train an AI model that could help navigate around environments, which can be particularly useful in areas where there isn't any GPS.</p>
-      <p>A few years later, the gaming company announces a partnership with a defence technology where they will share the AI model developed using the gamers' scans. The original data collected from players would not be shared, but the model itself had been trained using that data and was now being put to a very different use.</p>
-    </div>
+    <div class="scenario" id="scenarioText"></div>
 
     <div class="perspectives">
       <div class="perspective-col" id="col-left">
-        <h2>Perspective 1: AI Engineer – Data creates value through development</h2>
-        <p>"I understand why people feel they should have a stake in the data they contribute. But collecting images is only one part of developing an AI model. The real value comes from the engineering work: cleaning and processing the data, designing the model, training it and making it useful. The company invested the resources and expertise to turn those images into something valuable. I don't think every person who contributed data should automatically own a share of the resulting technology."</p>
+        <h2 id="leftHeading"></h2>
+        <p id="leftBody"></p>
       </div>
 
       <div class="perspective-col" id="col-right">
-        <h2>Perspective 2: Gamer – Our contributions created the value</h2>
-        <p>"I didn't just give the company something for free. I contributed data that helped make this technology possible. The company encouraged me to scan real-world places by offering in-game rewards, and I thought I was helping improve a game. Now they're using what we collectively contributed to develop technology for military applications. Why should the company get to keep all the value when it couldn't have developed this model without our data? We should have a say in how it's used, and a share in the value it creates."</p>
+        <h2 id="rightHeading"></h2>
+        <p id="rightBody"></p>
       </div>
     </div>
 
@@ -318,8 +335,8 @@
       <p class="question-prompt">Who do you agree with more?</p>
 
       <div class="end-labels">
-        <span class="label-left">AI Engineer</span>
-        <span class="label-right">Gamer</span>
+        <span class="label-left" id="leftShortLabel"></span>
+        <span class="label-right" id="rightShortLabel"></span>
       </div>
 
       <div class="custom-slider-container">
@@ -333,28 +350,173 @@
       <div class="neither-label">Neither</div>
       <div class="helper-hint" id="helperHint">Drag the bar toward the perspective you agree with more</div>
 
+      <div class="reasoning-box">
+        <label for="reasoningInput">Briefly, what made you lean this way? (Optional)</label>
+        <textarea id="reasoningInput" placeholder="Share any thoughts..."></textarea>
+      </div>
+
       <div class="submit-row">
         <button id="submitBtn" disabled>Next</button>
       </div>
     </div>
   </div>
 
- <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIKnIDKrYr9fmzrcYj5PCfHOJNcvDPW6-vYK1iPNrZAj_wSzIdh61alXz4YgSyzWYZSA/exec";
+  <!-- Completion Screen -->
+  <div class="container status-screen" id="completionScreen" style="display: none;">
+    <h2>Thank you for taking part!</h2>
+    <p>All of your responses have been recorded. You may now close this window.</p>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION
+    // =========================================================================
+    // Paste your Published Google Sheet CSV link OR local filename (e.g. "vignettes.csv")
+    const CSV_SOURCE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSt0mRj0eF3IdgGn_P7wayGMb4YyPObim_nq-MOOAJGVvw1wClLJ0om1zSxquy59tFaPQczrEkKG1Ki/pubhtml?gid=0&single=true";
+
+    // Paste your Google Apps Script Web App URL for saving responses
+    const RESPONSE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIKnIDKrYr9fmzrcYj5PCfHOJNcvDPW6-vYK1iPNrZAj_wSzIdh61alXz4YgSyzWYZSA/exec";
+
+    // =========================================================================
+    // 2. CSV PARSER (Handles commas, quotes, and multi-line cells safely)
+    // =========================================================================
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const nextChar = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            cell += '"';
+            i++; // Skip escaped quote
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((char === "\r" || char === "\n") && !inQuotes) {
+          if (char === "\r" && nextChar === "\n") i++;
+          row.push(cell.trim());
+          if (row.some(val => val !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += char;
+        }
+      }
+      if (cell !== "" || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(val => val !== "")) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = r[idx] || ""; });
+
+        return {
+          id: obj.id || "unnamed_vignette",
+          title: obj.title || "",
+          image: obj.image || "",
+          // Split paragraphs either by "|" or double newlines
+          paragraphs: (obj.paragraphs || "")
+            .split(/\||\n\n+/)
+            .map(p => p.trim())
+            .filter(Boolean),
+          left: {
+            shortLabel: obj.left_short || "Perspective 1",
+            articleLabel: obj.left_article || obj.left_short || "Perspective 1",
+            heading: obj.left_heading || "",
+            quote: obj.left_quote || ""
+          },
+          right: {
+            shortLabel: obj.right_short || "Perspective 2",
+            articleLabel: obj.right_article || obj.right_short || "Perspective 2",
+            heading: obj.right_heading || "",
+            quote: obj.right_quote || ""
+          }
+        };
+      });
+    }
+
+    // =========================================================================
+    // 3. APP STATE & UI LOGIC
+    // =========================================================================
+    let vignettes = [];
+    let currentIndex = 0;
+    const sessionId = "user_" + Math.random().toString(36).substring(2, 10);
 
     const slider = document.getElementById("alignmentSlider");
     const helperHint = document.getElementById("helperHint");
     const submitBtn = document.getElementById("submitBtn");
     const colLeft = document.getElementById("col-left");
     const colRight = document.getElementById("col-right");
+    const reasoningInput = document.getElementById("reasoningInput");
 
     const THRESHOLD = 10;
     const EXTREME_THRESHOLD = 95;
 
+    async function initStudy() {
+      try {
+        const response = await fetch(CSV_SOURCE_URL);
+        if (!response.ok) throw new Error("Could not fetch CSV");
+        const csvText = await response.text();
+        vignettes = parseCSV(csvText);
+
+        if (vignettes.length === 0) {
+          throw new Error("CSV file had no data rows.");
+        }
+
+        document.getElementById("loadingScreen").style.display = "none";
+        document.getElementById("studyContainer").style.display = "block";
+        loadVignette(0);
+      } catch (err) {
+        console.error(err);
+        document.getElementById("loadingScreen").innerHTML = `
+          <h2>Unable to load scenarios</h2>
+          <p>Check that <strong>${CSV_SOURCE_URL}</strong> is accessible and formatted with the right column headers.</p>
+        `;
+      }
+    }
+
+    function loadVignette(index) {
+      const v = vignettes[index];
+
+      document.getElementById("progressText").textContent = `Scenario ${index + 1} of ${vignettes.length}`; document.getElementById("vignetteTitle").textContent = v.title; document.getElementById("vignetteImage").src = v.image;  const scenarioContainer = document.getElementById("scenarioText"); scenarioContainer.innerHTML = v.paragraphs.map(p => `<p>${p}</p>`).join("");
+
+      document.getElementById("leftHeading").textContent = v.left.heading;
+      document.getElementById("leftBody").textContent = v.left.quote;
+      document.getElementById("leftShortLabel").textContent = v.left.shortLabel;
+
+      document.getElementById("rightHeading").textContent = v.right.heading;
+      document.getElementById("rightBody").textContent = v.right.quote;
+      document.getElementById("rightShortLabel").textContent = v.right.shortLabel;
+
+      slider.value = 0;
+      slider.classList.remove("is-left", "is-right");
+      colLeft.style.opacity = "1";
+      colRight.style.opacity = "1";
+      helperHint.style.color = "#4b5563";
+      helperHint.textContent = "Drag the bar toward the perspective you agree with more";
+      reasoningInput.value = "";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = index === vignettes.length - 1 ? "Finish" : "Next";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     slider.addEventListener("input", () => {
       submitBtn.disabled = false;
       const val = parseInt(slider.value, 10);
+      const v = vignettes[currentIndex];
 
       if (val < -THRESHOLD) {
         slider.classList.add("is-left");
@@ -364,8 +526,8 @@
         colRight.style.opacity = "0.65";
 
         helperHint.textContent = val <= -EXTREME_THRESHOLD
-          ? "I completely agree with the AI Engineer"
-          : "Leaning toward the AI Engineer";
+          ? `I completely agree with ${v.left.articleLabel}`
+          : `Leaning toward ${v.left.articleLabel}`;
       } else if (val > THRESHOLD) {
         slider.classList.add("is-right");
         slider.classList.remove("is-left");
@@ -374,8 +536,8 @@
         colRight.style.opacity = "1";
 
         helperHint.textContent = val >= EXTREME_THRESHOLD
-          ? "I completely agree with the Gamer"
-          : "Leaning toward the Gamer";
+          ? `I completely agree with ${v.right.articleLabel}`
+          : `Leaning toward ${v.right.articleLabel}`;
       } else {
         slider.classList.remove("is-left", "is-right");
         helperHint.style.color = "#4b5563";
@@ -389,31 +551,37 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Saving...";
 
+      const v = vignettes[currentIndex];
       const payload = {
-        vignette: "game_scans_defence",
+        sessionId: sessionId,
+        vignette: v.id,
         alignmentScore: parseInt(slider.value, 10),
-        reasoning: ""
+        reasoning: reasoningInput.value.trim()
       };
 
       try {
-        // Using text/plain avoids browser CORS preflight issues with Google Apps Script
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-
-        submitBtn.textContent = "Saved! Thank you";
-        helperHint.textContent = "Your response has been recorded.";
+        if (!RESPONSE_SCRIPT_URL.includes("YOUR_DEPLOYED_ID")) {
+          await fetch(RESPONSE_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        }
       } catch (error) {
         console.error("Submission error:", error);
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Try Again";
-        helperHint.textContent = "Could not save response. Please check your connection.";
+      }
+
+      currentIndex++;
+      if (currentIndex < vignettes.length) {
+        loadVignette(currentIndex);
+      } else {
+        document.getElementById("studyContainer").style.display = "none";
+        document.getElementById("completionScreen").style.display = "block";
       }
     });
+
+    initStudy();
   </script>
 
 </body>
 </html>
-
