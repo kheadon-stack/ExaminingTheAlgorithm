@@ -36,8 +36,15 @@
       font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin: 0 0 28px 0;
+      margin: 0 0 6px 0;
       color: #111;
+    }
+
+    .study-subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #4b5563;
+      margin: 0 0 24px 0;
     }
 
     .artwork-wrapper {
@@ -46,12 +53,167 @@
       text-align: center;
     }
 
-    .artwork-wrapper img {
-      width: 100%;
+    .carousel {
       max-width: 780px;
-      height: auto;
+      margin: 0 auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    .carousel.is-single {
+      border: none;
+    }
+
+    .carousel-stage {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
       display: block;
       margin: 0 auto;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(31, 35, 40, 0.72);
+      color: #ffffff;
+      font-size: 1.15rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .carousel-btn:hover:not(:disabled) { background-color: rgba(31, 35, 40, 0.92); }
+    .carousel-btn:disabled { opacity: 0.25; cursor: default; }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+
+    .carousel-story {
+      padding: 20px 26px 18px;
+      border-top: 1px solid #f0f0f0;
+      text-align: left;
+      background-color: #ffffff;
+    }
+
+    .carousel-part-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6e7781;
+      margin-bottom: 6px;
+    }
+
+    .carousel-story-text {
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: #2c3136;
+    }
+
+    .carousel-story-text p {
+      margin: 0 0 12px 0;
+    }
+
+    .carousel-story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-top: 1px solid #f0f0f0;
+      background-color: #fafafa;
+    }
+
+    .carousel-indicators {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-nav-btn {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: #ffffff;
+      color: #1f2328;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .carousel-nav-btn:hover:not(:disabled) {
+      background-color: #f3f4f6;
+    }
+
+    .carousel-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background-color: #d0d7de;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-dot.viewed {
+      background-color: #8c959f;
+    }
+
+    .carousel-dot.active {
+      background-color: #1f2328;
+      transform: scale(1.15);
+    }
+
+    .carousel-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #6e7781;
+      font-variant-numeric: tabular-nums;
     }
 
     .scenario {
@@ -92,7 +254,33 @@
       font-size: 0.94rem;
       line-height: 1.6;
       color: #333;
-      margin: 0;
+      margin: 0 0 12px 0;
+    }
+
+    .perspective-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-lock-prompt {
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #6e7781;
+      padding: 16px 20px;
+      margin: 8px auto 24px;
+      max-width: 780px;
+      background-color: #f8f9fa;
+      border: 1px dashed #d0d7de;
+      border-radius: 8px;
+    }
+
+    @keyframes fadeInResponse {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .response-area.is-visible {
+      animation: fadeInResponse 0.3s ease forwards;
     }
 
     .slider-section {
@@ -267,7 +455,7 @@
 
     .submit-row { margin-top: 28px; }
 
-    button {
+    #submitBtn {
       padding: 11px 28px;
       font-size: 0.95rem;
       font-weight: 600;
@@ -279,9 +467,9 @@
       transition: background-color 0.2s ease, opacity 0.2s ease;
     }
 
-    button:hover:not(:disabled) { background-color: #383f47; }
+    #submitBtn:hover:not(:disabled) { background-color: #383f47; }
 
-    button:disabled {
+    #submitBtn:disabled {
       background-color: #d0d7de;
       color: #6e7781;
       cursor: not-allowed;
@@ -312,51 +500,74 @@
     </div>
 
     <h1 id="vignetteTitle"></h1>
+    <h2 class="study-subtitle">Read the story, then answer the question.</h2>
 
-    <div class="artwork-wrapper">
-      <img id="vignetteImage" src="" alt="Scenario illustration" />
+    <div class="artwork-wrapper" id="artworkWrapper">
+      <div class="carousel" id="vignetteCarousel" tabindex="0" aria-label="Scenario story slides">
+        <div class="carousel-stage" id="carouselStage">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <button type="button" class="carousel-btn prev" id="carouselPrev" aria-label="Previous slide">&#10094;</button>
+          <button type="button" class="carousel-btn next" id="carouselNext" aria-label="Next slide">&#10095;</button>
+        </div>
+        <div class="carousel-story" id="carouselStory" style="display: none;">
+          <div class="carousel-part-label" id="carouselPartLabel"></div>
+          <div class="carousel-story-text" id="carouselStoryText"></div>
+        </div>
+        <div class="carousel-footer" id="carouselFooter">
+          <button type="button" class="carousel-nav-btn" id="carouselFooterPrev">&larr; Previous</button>
+          <div class="carousel-indicators">
+            <div class="carousel-dots" id="carouselDots"></div>
+            <span class="carousel-counter" id="carouselCounter"></span>
+          </div>
+          <button type="button" class="carousel-nav-btn" id="carouselFooterNext">Next &rarr;</button>
+        </div>
+      </div>
     </div>
 
     <div class="scenario" id="scenarioText"></div>
 
-    <div class="perspectives">
-      <div class="perspective-col" id="col-left">
-        <h2 id="leftHeading"></h2>
-        <p id="leftBody"></p>
+    <div class="story-lock-prompt" id="storyLockPrompt" style="display: none;"></div>
+
+    <div class="response-area" id="responseArea" style="display: none;">
+      <div class="perspectives">
+        <div class="perspective-col" id="col-left">
+          <h2 id="leftHeading"></h2>
+          <div id="leftBody"></div>
+        </div>
+
+        <div class="perspective-col" id="col-right">
+          <h2 id="rightHeading"></h2>
+          <div id="rightBody"></div>
+        </div>
       </div>
 
-      <div class="perspective-col" id="col-right">
-        <h2 id="rightHeading"></h2>
-        <p id="rightBody"></p>
-      </div>
-    </div>
+      <div class="slider-section" id="sliderSection">
+        <p class="question-prompt">Who do you agree with more?</p>
 
-    <div class="slider-section">
-      <p class="question-prompt">Who do you agree with more?</p>
+        <div class="end-labels">
+          <span class="label-left" id="leftShortLabel"></span>
+          <span class="label-right" id="rightShortLabel"></span>
+        </div>
 
-      <div class="end-labels">
-        <span class="label-left" id="leftShortLabel"></span>
-        <span class="label-right" id="rightShortLabel"></span>
-      </div>
+        <div class="custom-slider-container">
+          <div class="slider-track"></div>
+          <div class="dot-left"></div>
+          <div class="center-tick"></div>
+          <div class="dot-right"></div>
+          <input type="range" id="alignmentSlider" min="-100" max="100" value="0" />
+        </div>
 
-      <div class="custom-slider-container">
-        <div class="slider-track"></div>
-        <div class="dot-left"></div>
-        <div class="center-tick"></div>
-        <div class="dot-right"></div>
-        <input type="range" id="alignmentSlider" min="-100" max="100" value="0" />
-      </div>
+        <div class="neither-label">Neither</div>
+        <div class="helper-hint" id="helperHint">Drag the bar toward the perspective you agree with more</div>
 
-      <div class="neither-label">Neither</div>
-      <div class="helper-hint" id="helperHint">Drag the bar toward the perspective you agree with more</div>
+        <div class="reasoning-box">
+          <label for="reasoningInput">Briefly explain your decision... (optional)</label>
+          <textarea id="reasoningInput" placeholder="Share any thoughts..."></textarea>
+        </div>
 
-      <div class="reasoning-box">
-        <label for="reasoningInput">Briefly, what made you lean this way? (Optional)</label>
-        <textarea id="reasoningInput" placeholder="Share any thoughts..."></textarea>
-      </div>
-
-      <div class="submit-row">
-        <button id="submitBtn" disabled>Next</button>
+        <div class="submit-row">
+          <button id="submitBtn" disabled>Next</button>
+        </div>
       </div>
     </div>
   </div>
@@ -372,7 +583,7 @@
     // 1. CONFIGURATION
     // =========================================================================
     // Paste your Published Google Sheet CSV link OR local filename (e.g. "vignettes.csv")
-    const CSV_SOURCE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSt0mRj0eF3IdgGn_P7wayGMb4YyPObim_nq-MOOAJGVvw1wClLJ0om1zSxquy59tFaPQczrEkKG1Ki/pubhtml?gid=0&single=true";
+    const CSV_SOURCE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSt0mRj0eF3IdgGn_P7wayGMb4YyPObim_nq-MOOAJGVvw1wClLJ0om1zSxquy59tFaPQczrEkKG1Ki/pub?gid=0&single=true&output=csv";
 
     // Paste your Google Apps Script Web App URL for saving responses
     const RESPONSE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIKnIDKrYr9fmzrcYj5PCfHOJNcvDPW6-vYK1iPNrZAj_wSzIdh61alXz4YgSyzWYZSA/exec";
@@ -422,15 +633,16 @@
         const obj = {};
         headers.forEach((h, idx) => { obj[h] = r[idx] || ""; });
 
+        const images = extractImages(obj);
+        const storyData = extractStoryParts(obj);
+
         return {
           id: obj.id || "unnamed_vignette",
           title: obj.title || "",
-          image: obj.image || "",
-          // Split paragraphs either by "|" or double newlines
-          paragraphs: (obj.paragraphs || "")
-            .split(/\||\n\n+/)
-            .map(p => p.trim())
-            .filter(Boolean),
+          image: images[0] || "",
+          images: images,
+          paragraphs: storyData.parts,
+          hasExplicitStoryParts: storyData.hasExplicitParts,
           left: {
             shortLabel: obj.left_short || "Perspective 1",
             articleLabel: obj.left_article || obj.left_short || "Perspective 1",
@@ -447,6 +659,56 @@
       });
     }
 
+    function extractStoryParts(obj) {
+      // Supports part1/part2/part3, story1/story2/story3, paragraph1/paragraph2/paragraph3,
+      // text1/text2/text3 (with optional _ / - / space), OR `paragraphs` split by "|" or double newlines.
+      const numberedKeys = Object.keys(obj)
+        .filter(k => /^(?:part|story|paragraph|text)[_\s-]?\d+$/i.test(k))
+        .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
+
+      const numberedVals = numberedKeys
+        .map(k => (obj[k] || "").trim())
+        .filter(Boolean);
+
+      if (numberedVals.length > 0) {
+        return { parts: numberedVals, hasExplicitParts: true };
+      }
+
+      const fallbackParts = (obj.paragraphs || obj.story || "")
+        .split(/\||\n\n+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      return { parts: fallbackParts, hasExplicitParts: false };
+    }
+
+    function extractImages(obj) {
+      // Supports image1/image2/image3 (or image_1/image_2/image_3), image + image2/image3,
+      // or a "|" / newline-separated list inside `image` or `images`.
+      const numberedKeys = Object.keys(obj)
+        .filter(k => /^image[_\s-]?\d+$/i.test(k))
+        .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
+
+      const numberedVals = numberedKeys
+        .map(k => (obj[k] || "").trim())
+        .filter(Boolean);
+
+      if (numberedVals.length > 0) {
+        const hasImage1 = numberedKeys.some(
+          k => parseInt(k.match(/\d+/)[0], 10) === 1 && (obj[k] || "").trim()
+        );
+        const baseImg = !hasImage1 ? (obj.image || "").trim() : "";
+        const combined = baseImg ? [baseImg, ...numberedVals] : numberedVals;
+        return [...new Set(combined)];
+      }
+
+      const listSource = obj.images || obj.image || "";
+      return listSource
+        .split(/\||\n+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
     // =========================================================================
     // 3. APP STATE & UI LOGIC
     // =========================================================================
@@ -454,6 +716,23 @@
     let currentIndex = 0;
     const sessionId = "user_" + Math.random().toString(36).substring(2, 10);
 
+    const artworkWrapper = document.getElementById("artworkWrapper");
+    const vignetteCarousel = document.getElementById("vignetteCarousel");
+    const carouselStage = document.getElementById("carouselStage");
+    const carouselTrack = document.getElementById("carouselTrack");
+    const carouselStory = document.getElementById("carouselStory");
+    const carouselPartLabel = document.getElementById("carouselPartLabel");
+    const carouselStoryText = document.getElementById("carouselStoryText");
+    const carouselDots = document.getElementById("carouselDots");
+    const carouselCounter = document.getElementById("carouselCounter");
+    const carouselPrev = document.getElementById("carouselPrev");
+    const carouselNext = document.getElementById("carouselNext");
+    const carouselFooterPrev = document.getElementById("carouselFooterPrev");
+    const carouselFooterNext = document.getElementById("carouselFooterNext");
+    const carouselFooter = document.getElementById("carouselFooter");
+    const scenarioContainer = document.getElementById("scenarioText");
+    const storyLockPrompt = document.getElementById("storyLockPrompt");
+    const responseArea = document.getElementById("responseArea");
     const slider = document.getElementById("alignmentSlider");
     const helperHint = document.getElementById("helperHint");
     const submitBtn = document.getElementById("submitBtn");
@@ -461,12 +740,189 @@
     const colRight = document.getElementById("col-right");
     const reasoningInput = document.getElementById("reasoningInput");
 
-    const THRESHOLD = 10;
-    const EXTREME_THRESHOLD = 95;
+    let currentSlide = 0;
+    let totalSlides = 0;
+    let activeStoryParts = [];
+    let hasSlideImages = false;
+    let viewedSlides = new Set();
+    let hasMovedSlider = false;
+
+    function hasViewedAllSlides() {
+      return totalSlides <= 1 || viewedSlides.size >= totalSlides;
+    }
+
+    function updateResponseLockState() {
+      const unlocked = hasViewedAllSlides();
+      slider.disabled = !unlocked;
+      reasoningInput.disabled = !unlocked;
+
+      if (!unlocked) {
+        responseArea.style.display = "none";
+        responseArea.classList.remove("is-visible");
+        storyLockPrompt.style.display = "block";
+        storyLockPrompt.textContent = `Read all ${totalSlides} parts of the story above to view the perspectives and respond (${viewedSlides.size} of ${totalSlides} viewed).`;
+        submitBtn.disabled = true;
+      } else {
+        const wasHidden = responseArea.style.display === "none";
+        storyLockPrompt.style.display = "none";
+        responseArea.style.display = "block";
+        if (wasHidden) {
+          responseArea.classList.remove("is-visible");
+          void responseArea.offsetWidth;
+          responseArea.classList.add("is-visible");
+        }
+        if (!hasMovedSlider) {
+          submitBtn.disabled = true;
+          helperHint.style.color = "#4b5563";
+          helperHint.textContent = "Drag the bar toward the perspective you agree with more";
+        }
+      }
+    }
+
+    function renderParagraphs(container, text) {
+      container.innerHTML = "";
+      (text || "")
+        .split(/\||\n+/)
+        .map(p => p.trim())
+        .filter(Boolean)
+        .forEach(line => {
+          const p = document.createElement("p");
+          p.textContent = line;
+          container.appendChild(p);
+        });
+    }
+
+    function goToSlide(index) {
+      if (totalSlides === 0) return;
+      currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
+      viewedSlides.add(currentSlide);
+
+      if (hasSlideImages) {
+        carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+
+      if (activeStoryParts.length > 0) {
+        carouselPartLabel.textContent = `Part ${currentSlide + 1} of ${totalSlides}`;
+        renderParagraphs(carouselStoryText, activeStoryParts[currentSlide] || "");
+      }
+
+      const dots = carouselDots.querySelectorAll(".carousel-dot");
+      dots.forEach((dot, i) => {
+        const isActive = i === currentSlide;
+        dot.classList.toggle("active", isActive);
+        dot.classList.toggle("viewed", !isActive && viewedSlides.has(i));
+        if (isActive) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+
+      const isFirst = currentSlide === 0;
+      const isLast = currentSlide === totalSlides - 1;
+      carouselPrev.disabled = isFirst;
+      carouselFooterPrev.disabled = isFirst;
+      carouselNext.disabled = isLast;
+      carouselFooterNext.disabled = isLast;
+      carouselCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+      updateResponseLockState();
+    }
+
+    function renderCarousel(v) {
+      const images = v.images || [];
+      const parts = v.paragraphs || [];
+
+      // Sync story parts inside the carousel when explicit part1/part2/part3 columns are used,
+      // or when the number of story parts matches a multi-image carousel (e.g. 3 images + 3 parts).
+      const syncStoryInCarousel =
+        (v.hasExplicitStoryParts && parts.length > 1) ||
+        (images.length > 1 && parts.length === images.length) ||
+        (images.length <= 1 && v.hasExplicitStoryParts && parts.length > 0);
+
+      carouselTrack.innerHTML = "";
+      carouselDots.innerHTML = "";
+      activeStoryParts = syncStoryInCarousel ? parts : [];
+      totalSlides = syncStoryInCarousel ? Math.max(images.length, parts.length) : images.length;
+      hasSlideImages = images.length > 0;
+      viewedSlides = new Set();
+
+      if (totalSlides === 0) {
+        artworkWrapper.style.display = "none";
+        updateResponseLockState();
+      } else {
+        artworkWrapper.style.display = "block";
+        const isMultiple = totalSlides > 1;
+        vignetteCarousel.classList.toggle("is-single", !isMultiple && !syncStoryInCarousel);
+        carouselStage.style.display = hasSlideImages ? "block" : "none";
+        carouselStory.style.display = syncStoryInCarousel ? "block" : "none";
+        carouselPrev.style.display = (isMultiple && hasSlideImages) ? "flex" : "none";
+        carouselNext.style.display = (isMultiple && hasSlideImages) ? "flex" : "none";
+        carouselFooter.style.display = isMultiple ? "flex" : "none";
+
+        if (hasSlideImages) {
+          for (let i = 0; i < totalSlides; i++) {
+            const slide = document.createElement("div");
+            slide.className = "carousel-slide";
+            const src = images[i] || images[images.length - 1];
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = `${v.title || "Scenario"} illustration ${i + 1} of ${totalSlides}`;
+            slide.appendChild(img);
+            carouselTrack.appendChild(slide);
+          }
+        }
+
+        if (isMultiple) {
+          for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "carousel-dot";
+            dot.setAttribute("aria-label", `Go to part ${i + 1}`);
+            dot.addEventListener("click", () => goToSlide(i));
+            carouselDots.appendChild(dot);
+          }
+        }
+
+        goToSlide(0);
+      }
+
+      // If story parts are shown inside the carousel, hide the standalone scenario block below
+      if (syncStoryInCarousel) {
+        scenarioContainer.innerHTML = "";
+        scenarioContainer.style.display = "none";
+      } else {
+        scenarioContainer.style.display = "block";
+        scenarioContainer.innerHTML = parts.map(p => `<p>${p}</p>`).join("");
+      }
+    }
+
+    carouselPrev.addEventListener("click", () => goToSlide(currentSlide - 1));
+    carouselNext.addEventListener("click", () => goToSlide(currentSlide + 1));
+    carouselFooterPrev.addEventListener("click", () => goToSlide(currentSlide - 1));
+    carouselFooterNext.addEventListener("click", () => goToSlide(currentSlide + 1));
+    vignetteCarousel.addEventListener("keydown", (e) => {
+      if (totalSlides <= 1) return;
+      if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+      else if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+    });
+
+    let touchStartX = 0;
+    vignetteCarousel.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    vignetteCarousel.addEventListener("touchend", (e) => {
+      if (totalSlides <= 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+      }
+    }, { passive: true });
+
+    const NEUTRAL_THRESHOLD = 10;
+    const AGREE_THRESHOLD = 40;
+    const COMPLETELY_AGREE_THRESHOLD = 70;
 
     async function initStudy() {
       try {
-        const response = await fetch(CSV_SOURCE_URL);
+        const response = await fetch(CSV_SOURCE_URL, { cache: "no-store" });
         if (!response.ok) throw new Error("Could not fetch CSV");
         const csvText = await response.text();
         vignettes = parseCSV(csvText);
@@ -490,54 +946,67 @@
     function loadVignette(index) {
       const v = vignettes[index];
 
-      document.getElementById("progressText").textContent = `Scenario ${index + 1} of ${vignettes.length}`; document.getElementById("vignetteTitle").textContent = v.title; document.getElementById("vignetteImage").src = v.image;  const scenarioContainer = document.getElementById("scenarioText"); scenarioContainer.innerHTML = v.paragraphs.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("progressText").textContent = `Scenario ${index + 1} of ${vignettes.length}`;
+      document.getElementById("vignetteTitle").textContent = v.title;
 
       document.getElementById("leftHeading").textContent = v.left.heading;
-      document.getElementById("leftBody").textContent = v.left.quote;
+      renderParagraphs(document.getElementById("leftBody"), v.left.quote);
       document.getElementById("leftShortLabel").textContent = v.left.shortLabel;
 
       document.getElementById("rightHeading").textContent = v.right.heading;
-      document.getElementById("rightBody").textContent = v.right.quote;
+      renderParagraphs(document.getElementById("rightBody"), v.right.quote);
       document.getElementById("rightShortLabel").textContent = v.right.shortLabel;
 
+      hasMovedSlider = false;
       slider.value = 0;
       slider.classList.remove("is-left", "is-right");
       colLeft.style.opacity = "1";
       colRight.style.opacity = "1";
-      helperHint.style.color = "#4b5563";
-      helperHint.textContent = "Drag the bar toward the perspective you agree with more";
       reasoningInput.value = "";
-
       submitBtn.disabled = true;
       submitBtn.textContent = index === vignettes.length - 1 ? "Finish" : "Next";
+
+      renderCarousel(v);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     slider.addEventListener("input", () => {
+      if (!hasViewedAllSlides()) return;
+      hasMovedSlider = true;
       submitBtn.disabled = false;
       const val = parseInt(slider.value, 10);
       const v = vignettes[currentIndex];
 
-      if (val < -THRESHOLD) {
+      const absVal = Math.abs(val);
+
+      if (val < -NEUTRAL_THRESHOLD) {
         slider.classList.add("is-left");
         slider.classList.remove("is-right");
         helperHint.style.color = "#7c5cc4";
         colLeft.style.opacity = "1";
         colRight.style.opacity = "0.65";
 
-        helperHint.textContent = val <= -EXTREME_THRESHOLD
-          ? `I completely agree with ${v.left.articleLabel}`
-          : `Leaning toward ${v.left.articleLabel}`;
-      } else if (val > THRESHOLD) {
+        if (absVal > COMPLETELY_AGREE_THRESHOLD) {
+          helperHint.textContent = `I completely agree with ${v.left.articleLabel}`;
+        } else if (absVal > AGREE_THRESHOLD) {
+          helperHint.textContent = `I agree with ${v.left.articleLabel}`;
+        } else {
+          helperHint.textContent = `I'm leaning towards ${v.left.articleLabel}`;
+        }
+      } else if (val > NEUTRAL_THRESHOLD) {
         slider.classList.add("is-right");
         slider.classList.remove("is-left");
         helperHint.style.color = "#d9731e";
         colLeft.style.opacity = "0.65";
         colRight.style.opacity = "1";
 
-        helperHint.textContent = val >= EXTREME_THRESHOLD
-          ? `I completely agree with ${v.right.articleLabel}`
-          : `Leaning toward ${v.right.articleLabel}`;
+        if (absVal > COMPLETELY_AGREE_THRESHOLD) {
+          helperHint.textContent = `I completely agree with ${v.right.articleLabel}`;
+        } else if (absVal > AGREE_THRESHOLD) {
+          helperHint.textContent = `I agree with ${v.right.articleLabel}`;
+        } else {
+          helperHint.textContent = `I'm leaning towards ${v.right.articleLabel}`;
+        }
       } else {
         slider.classList.remove("is-left", "is-right");
         helperHint.style.color = "#4b5563";
